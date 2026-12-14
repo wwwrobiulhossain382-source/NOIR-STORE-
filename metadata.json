@@ -1,0 +1,6 @@
+{
+  "name": "Noir Store",
+  "description": "Official NØIR Technology Company application marketplace for discovering, downloading, installing, and updating NØIR Android apps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

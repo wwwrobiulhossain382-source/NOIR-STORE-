@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized NØIR APP STORE administrator with role-based access control.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the admin user." },
+        "email": { "type": "string", "description": "Verified email address." },
+        "displayName": { "type": "string", "description": "Administrator display name." },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "APP_PUBLISHER", "CONTENT_MANAGER"] },
+        "active": { "type": "boolean", "description": "Whether the admin account is active." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Central catalog entry for an application published on NØIR APP STORE.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "packageName": { "type": "string" },
+        "developerName": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "iconUrl": { "type": "string" },
+        "shortDescription": { "type": "string" },
+        "fullDescription": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Music & Audio",
+            "Productivity",
+            "Personalization",
+            "Security & Privacy",
+            "Tools & Utilities",
+            "Design & Creativity",
+            "Other NØIR Products"
+          ]
+        },
+        "screenshots": { "type": "array" },
+        "features": { "type": "array" },
+        "currentVersionName": { "type": "string" },
+        "currentVersionCode": { "type": "integer" },
+        "currentReleaseId": { "type": "string" },
+        "apkDownloadUrl": { "type": "string" },
+        "apkFileSize": { "type": "integer" },
+        "sha256Checksum": { "type": "string" },
+        "signingCertSha256": { "type": "string" },
+        "minSdkVersion": { "type": "integer" },
+        "supportedAbis": { "type": "array" },
+        "releaseNotes": { "type": "string" },
+        "permissions": { "type": "array" },
+        "privacyPolicyUrl": { "type": "string" },
+        "developerWebsite": { "type": "string" },
+        "publicationStatus": { "type": "string", "enum": ["PUBLISHED", "UNPUBLISHED", "ARCHIVED"] },
+        "visibility": { "type": "string", "enum": ["public", "hidden"] },
+        "featured": { "type": "boolean" },
+        "downloadCount": { "type": "integer" },
+        "updatePolicy": { "type": "string", "enum": ["OPTIONAL", "RECOMMENDED", "CRITICAL"] },
+        "minSupportedVersionCode": { "type": "integer" },
+        "releaseDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "appName",
+        "packageName",
+        "developerName",
+        "iconKey",
+        "shortDescription",
+        "fullDescription",
+        "category",
+        "screenshots",
+        "features",
+        "currentVersionName",
+        "currentVersionCode",
+        "apkFileSize",
+        "minSdkVersion",
+        "supportedAbis",
+        "releaseNotes",
+        "permissions",
+        "privacyPolicyUrl",
+        "developerWebsite",
+        "publicationStatus",
+        "visibility",
+        "featured",
+        "downloadCount",
+        "updatePolicy",
+        "minSupportedVersionCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppRelease": {
+      "title": "AppRelease",
+      "description": "Permanent version record and verified APK metadata for an application release.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string" },
+        "packageName": { "type": "string" },
+        "versionName": { "type": "string" },
+        "versionCode": { "type": "integer" },
+        "apkDownloadUrl": { "type": "string" },
+        "apkFileSize": { "type": "integer" },
+        "sha256Checksum": { "type": "string" },
+        "signingCertSha256": { "type": "string" },
+        "minSdkVersion": { "type": "integer" },
+        "supportedAbis": { "type": "array" },
+        "releaseNotes": { "type": "string" },
+        "releaseStatus": { "type": "string", "enum": ["PUBLISHED", "DEPRECATED", "WITHDRAWN", "UNPUBLISHED"] },
+        "updatePolicy": { "type": "string", "enum": ["OPTIONAL", "RECOMMENDED", "CRITICAL"] },
+        "visibility": { "type": "string", "enum": ["public", "hidden"] },
+        "publishedByUid": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "appId",
+        "packageName",
+        "versionName",
+        "versionCode",
+        "apkDownloadUrl",
+        "apkFileSize",
+        "sha256Checksum",
+        "signingCertSha256",
+        "minSdkVersion",
+        "supportedAbis",
+        "releaseNotes",
+        "releaseStatus",
+        "updatePolicy",
+        "visibility",
+        "publishedByUid",
+        "publishedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered user profile and NØIR ID readiness state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "noirIdLinked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "accountStatus", "noirIdLinked", "createdAt", "updatedAt"]
+    },
+    "SavedApp": {
+      "title": "SavedApp",
+      "description": "Bookmarked application saved to a user's personal library.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string" },
+        "appName": { "type": "string" },
+        "packageName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "appName", "packageName", "createdAt"]
+    },
+    "DownloadRecord": {
+      "title": "DownloadRecord",
+      "description": "Synced download history entry for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string" },
+        "releaseId": { "type": "string" },
+        "appName": { "type": "string" },
+        "packageName": { "type": "string" },
+        "versionName": { "type": "string" },
+        "versionCode": { "type": "integer" },
+        "fileSize": { "type": "integer" },
+        "sha256Checksum": { "type": "string" },
+        "status": { "type": "string", "enum": ["COMPLETED", "FAILED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "appId",
+        "releaseId",
+        "appName",
+        "packageName",
+        "versionName",
+        "versionCode",
+        "fileSize",
+        "sha256Checksum",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Release notice or platform announcement published by administrators.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["NEW_APP", "NEW_VERSION", "IMPORTANT_NOTICE", "UNAVAILABLE", "MAINTENANCE"] },
+        "targetAppId": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "hidden"] },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "type", "visibility", "createdByUid", "createdAt"]
+    },
+    "SupportRequest": {
+      "title": "SupportRequest",
+      "description": "User support ticket or invalid APK report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "appId": { "type": "string" },
+        "category": { "type": "string", "enum": ["DOWNLOAD", "INSTALL", "UPDATE", "INVALID_APK", "GENERAL"] },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "category", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable administrative action log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Centralized NØIR platform configuration and ecosystem readiness status.",
+      "type": "object",
+      "properties": {
+        "storeVersion": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceNotice": { "type": "string" },
+        "storageProviderLabel": { "type": "string" },
+        "noirIdEndpoint": { "type": "string" },
+        "noirCloudEndpoint": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "hidden"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeVersion", "maintenanceMode", "maintenanceNotice", "storageProviderLabel", "visibility", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Role-based administrator accounts."
+    },
+    "/applications/{appId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Central application catalog entries."
+    },
+    "/app_releases/{releaseId}": {
+      "schema": { "$ref": "#/entities/AppRelease" },
+      "description": "Permanent APK release history records."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles."
+    },
+    "/users/{userId}/saved_apps/{appId}": {
+      "schema": { "$ref": "#/entities/SavedApp" },
+      "description": "User's bookmarked applications."
+    },
+    "/users/{userId}/download_history/{recordId}": {
+      "schema": { "$ref": "#/entities/DownloadRecord" },
+      "description": "User's synced APK download history."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "System and release notifications."
+    },
+    "/support_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/SupportRequest" },
+      "description": "Support inquiries and invalid APK reports."
+    },
+    "/admin_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable administrative audit logs."
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSetting" },
+      "description": "Global marketplace configuration and ecosystem readiness flags."
+    }
+  }
+}

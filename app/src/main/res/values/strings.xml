@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Noir Store</string>
+    <string name="brand_wordmark">NØIR APP STORE</string>
+    <string name="brand_tagline">YOUR APPS. ONE ECOSYSTEM.</string>
+    <string name="brand_company">NØIR Technology Company</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_updates">Updates</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_profile">Profile</string>
+    <string name="action_install">Install</string>
+    <string name="action_update">Update</string>
+    <string name="action_open">Open</string>
+    <string name="action_view_details">View Details</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="status_unavailable">Coming Soon</string>
+    <string name="status_up_to_date">Up to date</string>
+    <string name="status_update_available">Update available</string>
+    <string name="status_not_installed">Not installed</string>
+    <string name="status_incompatible">Incompatible</string>
+    <string name="trust_warning">Only install applications from verified NØIR publishers. Checksums confirm file integrity, not runtime behavior.</string>
+</resources>
